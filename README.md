@@ -12,7 +12,7 @@
 | Samuel Afonso da Silva Santos | 211062473 |
 
 - **Solução:** roteador FreeBSD num PC físico do laboratório, com NAT, DHCP (IP fixo para a máquina de testes), DNAT da TCP 80 para a TCP 8080 e firewall que bloqueia ping para fora do segmento
-- **Testes realizados em:** 24/11/2026, incluindo os requisitos adicionais (troca de IP)
+- **Testes realizados em:** 23/11/2026 (testes principais T1 a T6 e persistência após o reboot) e 24/11/2026 (testes adicionais pedidos pelo professor: bloqueio e liberação do ping e troca de IP)
 
 **Conteúdo deste pacote**
 
@@ -30,7 +30,7 @@
 | `img/` | Prints dos testes |
 | `enunciado.pdf` | Enunciado do trabalho (referência) |
 
-Os arquivos de `configs/` são os que o `scripts/setup-router.sh` gera no roteador, com os valores da configuração testada em 24/11/2026 (máquina de testes em `172.16.0.10`).
+Os arquivos de `configs/` são os que o `scripts/setup-router.sh` gera no roteador, com os valores da configuração usada nos testes principais de 23/11/2026 (máquina de testes em `172.16.0.10`). No teste adicional de 24/11/2026, o IP da máquina de testes foi trocado para `172.16.15.150` (seção 4.8).
 
 ## Sumário
 
