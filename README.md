@@ -48,6 +48,13 @@ Os arquivos de `configs/` são os que o `scripts/setup-router.sh` gera no rotead
 - Instalado num HD externo e iniciado num **PC OptiPlex do laboratório, sem virtualização**.
 - Acesso ao roteador pelo teclado ou por SSH (usuário `netadmin`, depois `su -`; o FreeBSD não aceita login direto como root por SSH com senha).
 
+### Dispositivos utilizados
+
+| Dispositivo | Sistema operacional | Papel | Interfaces de rede |
+|---|---|---|---|
+| PC Dell OptiPlex do laboratório | FreeBSD 15.1-RELEASE (amd64), em HD externo | Roteador: NAT, DNAT, firewall (`pf`) e servidor DHCP (`isc-dhcp44-server`) | `em0`: placa integrada Intel, ligada na rede cabeada do laboratório (WAN). `ue0`: adaptador USB-Ethernet 2plug JL-U3101AP (Realtek RTL8153, driver `ure`), ligado por cabo direto ao Mac (LAN) |
+| MacBook Air | macOS 27.2.1 | Máquina de testes da LAN: recebe o IP fixo por DHCP, origem dos testes de conectividade, NAT e bloqueio de ping, alvo do teste de isolamento e servidor TCP do DNAT (`nc -l 8080`) | `en5`: adaptador USB-Ethernet ASIX AX88179A, MAC `20:7b:d2:ae:05:ba`, ligado à `ue0` do roteador. `en0` (Wi-Fi) desligado durante os testes |
+
 Topologia:
 
 ```
