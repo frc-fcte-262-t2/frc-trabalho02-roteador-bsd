@@ -54,6 +54,7 @@ Os arquivos de `configs/` são os que o `scripts/setup-router.sh` gera no rotead
 |---|---|---|---|
 | PC Dell OptiPlex do laboratório | FreeBSD 15.1-RELEASE (amd64), em HD externo | Roteador: NAT, DNAT, firewall (`pf`) e servidor DHCP (`isc-dhcp44-server`) | `em0`: placa integrada Intel, ligada na rede cabeada do laboratório (WAN). `ue0`: adaptador USB-Ethernet 2plug JL-U3101AP (Realtek RTL8153, driver `ure`), ligado por cabo direto ao Mac (LAN) |
 | MacBook Air | macOS 27.2.1 | Máquina de testes da LAN: recebe o IP fixo por DHCP, origem dos testes de conectividade, NAT e bloqueio de ping, alvo do teste de isolamento e servidor TCP do DNAT (`nc -l 8080`) | `en5`: adaptador USB-Ethernet ASIX AX88179A, MAC `20:7b:d2:ae:05:ba`, ligado à `ue0` do roteador. `en0` (Wi-Fi) desligado durante os testes |
+| PC Dell OptiPlex 7050 do laboratório (`aluno@1OptiPlex-7050`) | Ubuntu (instalação do laboratório) | Máquina do lado WAN: acesso ao roteador por SSH e cópia dos scripts (`scp`), origem do teste de isolamento (ping para a LAN) e cliente TCP do DNAT (`nc 192.168.133.246 80`) | Placa cabeada ligada na rede do laboratório, com IP `192.168.133.132` por DHCP; gateway `192.168.133.1` |
 
 Topologia:
 
@@ -61,7 +62,7 @@ Topologia:
                   rede do laboratório 192.168.133.0/24
                                   |
    PC Ubuntu (lado WAN) ----------+---------------- gateway 192.168.133.1
-   192.168.133.x                  |
+   192.168.133.132                |
                                   | em0  192.168.133.246 (DHCP)
                        +----------+----------+
                        |  PC OptiPlex FreeBSD |   pf (NAT, DNAT, filtro)
